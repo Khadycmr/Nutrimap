@@ -1,0 +1,23 @@
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - .env
+    networks:
+      - projet-net
+    volumes:
+      - pg_projet_data:/var/lib/postgresql/data
+
+networks:
+  projet-net:
+    internal: true
+
+volumes:
+  pg_projet_data:
